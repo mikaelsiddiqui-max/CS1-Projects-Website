@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)https://fiddle.jshell.net/_display/?editor_console=true#clicker -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title></title>
+    
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <script type="text/javascript" src="./dummy.js"></script>
+
+
+
+    <style id="compiled-css" type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* PORTFOLIO LAYOUT */
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f2f5; margin: 0; color: #333; line-height: 1.6; }
+header { background: #2c3e50; color: white; padding: 3rem 1rem; text-align: center; border-bottom: 8px solid #1a252f; }
+nav { background: #34495e; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+nav a { color: white; margin: 0 15px; text-decoration: none; font-family: 'Press Start 2P'; font-size: 0.6rem; letter-spacing: 1px; }
+nav a:hover { color: #3498db; }
+
+.container { max-width: 850px; margin: 20px auto; padding: 20px; }
+section { background: white; padding: 35px; margin-bottom: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid #e1e4e8; }
+h2 { color: #2c3e50; font-family: 'Press Start 2P'; font-size: 0.85rem; border-bottom: 3px solid #f4f4f4; padding-bottom: 12px; margin-bottom: 25px; }
+
+/* MARIO STYLING */
+.mario-container { background: #000; padding: 25px; border: 4px solid #fff; border-radius: 4px; text-align: center; }
+.mario-stats { display: flex; justify-content: space-around; color: #fff; font-family: 'Press Start 2P'; font-size: 0.55rem; margin-bottom: 20px; }
+#game-area { width: 100%; max-width: 450px; height: 250px; margin: 0 auto; background: #5c94fc; border: 4px solid #fff; border-bottom: 30px solid #e7693b; position: relative; overflow: hidden; image-rendering: pixelated; }
+#mario-box { width: 44px; height: 44px; background: #f8d870; border: 3px solid #000; position: absolute; display: none; box-shadow: inset -4px -4px 0 #b89000, inset 4px 4px 0 #fff; }
+#mario-box::after { content: "?"; position: absolute; left: 13px; top: 6px; font-size: 22px; color: #b89000; font-weight: bold; font-family: 'Press Start 2P'; }
+#start-clicker { background: #27ae60; color: white; border: 3px solid #fff; padding: 12px 24px; font-family: 'Press Start 2P'; font-size: 0.75rem; cursor: pointer; margin-top: 20px; box-shadow: 4px 4px 0 #000; }
+#start-clicker:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+
+/* TERMINAL & GLITCH STYLING */
+.terminal { background: #0d0d0d; color: #00ff41; padding: 35px; font-family: 'Press Start 2P'; font-size: 0.65rem; border: 2px solid #222; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+.term-head { display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid #222; padding-bottom: 10px; color: #008f11; }
+#pass-input { background: transparent; border: none; border-bottom: 3px solid #00ff41; color: #00ff41; width: 100%; outline: none; font-family: 'Press Start 2P'; font-size: 1.1rem; margin: 30px 0; text-align: center; }
+.clue { margin: 15px 0; line-height: 1.6; }
+
+.hacker-btn { background: #000; color: #00ff41; border: 2px solid #00ff41; padding: 15px; cursor: pointer; font-family: 'Press Start 2P'; font-size: 0.65rem; margin-top: 25px; transition: 0.3s; }
+.hacker-btn:hover { background: #00ff41; color: #000; }
+
+/* HACKER GLITCH EFFECTS */
+.glitch { position: relative; color: #00ff41; font-size: 1.3rem; margin: 35px 0; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #0d0d0d; }
+.glitch::before { left: 3px; text-shadow: -3px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim 4s infinite linear alternate-reverse; }
+.glitch::after { left: -3px; text-shadow: -3px 0 #00fff9, 3px 3px #ff00c1; animation: glitch-anim2 2s infinite linear alternate-reverse; }
+
+@keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 85px, 0); } 100% { clip: rect(60px, 9999px, 40px, 0); } }
+@keyframes glitch-anim2 { 0% { clip: rect(40px, 9999px, 100px, 0); } 100% { clip: rect(5px, 9999px, 25px, 0); } }
+
+.blink { animation: blinker 1s linear infinite; }
+@keyframes blinker { 50% { opacity: 0; } }
+
+footer { text-align: center; padding: 50px; font-family: 'Press Start 2P'; font-size: 0.55rem; color: #95a5a6; }
+
+      /* EOS */
+    </style>
+
+    <style type="text/css">
+      :root {
+        color-scheme: light;
+      }
+    </style>
+
+    <script id="insert"></script>
+
+      <script src="./stringify.js" charset="utf-8"></script>
+      <script>
+        const customConsole = (w) => {
+          const pushToConsole = (payload, type) => {
+            w.parent.postMessage({
+              console: {
+                payload: stringify(payload),
+                type:    type
+              }
+            }, "*")
+          }
+
+          w.onerror = (message, url, line, column) => {
+            // IMPORTANT: the line needs to correspond with the REF:LINE
+            // unfortunately this number needs to be altered every time this view is changed
+            line = line - 117
+            if (line < 0){
+              pushToConsole(message, "error")
+            } else {
+              pushToConsole(`[Line ${line}] ${message}`, "error")
+              // pushToConsole(`[${line}:${column}] ${message}`, "error")
+            }
+          }
+
+          let console = (function(systemConsole){
+            return {
+              log: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "log")
+                systemConsole.log.apply(this, args)
+              },
+              info: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "info")
+                systemConsole.info.apply(this, args)
+              },
+              warn: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "warn")
+                systemConsole.warn.apply(this, args)
+              },
+              error: function(){
+                let args = Array.from(arguments) // REF:LINE
+                pushToConsole(args, "error")
+                systemConsole.error.apply(this, args)
+              },
+              system: function(arg){
+                pushToConsole(arg, "system")
+              },
+              clear: function(){
+                systemConsole.clear.apply(this, {})
+              },
+              time: function(){
+                let args = Array.from(arguments)
+                systemConsole.time.apply(this, args)
+              },
+              assert: function(assertion, label){
+                if (!assertion){
+                  pushToConsole(label, "log")
+                }
+
+                let args = Array.from(arguments)
+                systemConsole.assert.apply(this, args)
+              }
+            }
+          }(window.console))
+
+          window.console = { ...window.console, ...console }
+
+          console.system("Running fiddle")
+        }
+
+        if (window.parent){
+          customConsole(window)
+        }
+      </script>
+  <style>.f4wp3soi2Iz7cL8_mBs6 {
+  filter: hue-rotate(310deg) saturate(1.5) grayscale(0%) !important;
+  -webkit-filter: hue-rotate(310deg) saturate(1.5) grayscale(0%) !important;
+  animation: unset !important;
+  -webkit-animation: unset !important;
+  animation-iteration-count: unset !important;
+  -webkit-animation-iteration-count: unset !important;
+  opacity: 1 !important;
+}
+
+.QL9G5PpDdywx4j2ui923 {
+  filter: hue-rotate(55deg) saturate(1.5) grayscale(0%) !important;
+  -webkit-filter: hue-rotate(55deg) saturate(1.5) grayscale(0%) !important;
+  animation: unset !important;
+  -webkit-animation: unset !important;
+  animation-iteration-count: unset !important;
+  -webkit-animation-iteration-count: unset !important;
+  opacity: 1 !important;
+}
+
+.Oo2MI2VIHvBW0d3CNQFf {
+  all: unset !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--gg-max-safe-z-index) !important;
+  background-color: rgba(0, 0, 0, 0.55) !important;
+  padding: 10% 22% !important;
+}
+
+.bsMCAr_1yx38G28xSnp0 {
+  all: unset !important;
+  display: flex !important;
+  padding: 40px 40px 80px 40px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 16px !important;
+  border-radius: 24px !important;
+  background: white !important;
+  box-shadow: 0px 0px 32px 0px rgba(0, 0, 0, 0.01) !important;
+  font-family: "system-ui" !important;
+}
+
+.mK6GsL_ksD76QBv2Q9Rm {
+  all: unset !important;
+  align-self: end !important;
+  cursor: pointer !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.ZRdpyHz_lPKJTduRoi2r {
+  all: unset !important;
+  color: #737373 !important;
+  font-size: 16px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+}
+
+.IouG7eaxgvWr8ZI5V33y {
+  all: unset !important;
+  color: #262626 !important;
+  font-size: 28px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: 36px !important;
+  max-width: 50% !important;
+}
+
+.YhdyXKVdzY35BFihC2qA {
+  all: unset !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  line-clamp: 1 !important;
+  -webkit-line-clamp: 1 !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 1 !important;
+  color: #262626 !important;
+  text-overflow: ellipsis !important;
+  font-size: 16px !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+
+.bHZUZBmaR2PRIcnonKfj {
+  all: unset !important;
+  display: flex !important;
+  color: #262626 !important;
+  width: 400px !important;
+  padding: 24px 0px !important;
+  flex-direction: column !important;
+  font-size: 16px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border-radius: 8px !important;
+  background-color: #f7f8fa !important;
+}
+
+.xzM886eGcfGojrQZEDVg {
+  all: unset !important;
+  color: #595959 !important;
+  font-size: 14px !important;
+}
+
+.c02YVWC3ItBlsPlnjpIg {
+  all: unset !important;
+  color: #262626 !important;
+  font-weight: bold !important;
+}
+</style></head>
+  <body>
+    
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikael Siddiqui | Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+
+
+
+<header>
+    <h1>MIKAEL SIDDIQUI</h1>
+    <p>STUDENT AT THE VILLAGE SCHOOL</p>
+</header>
+
+<nav>
+    <a href="https://fiddle.jshell.net/_display/?editor_console=true#about">ABOUT</a>
+    <a href="https://fiddle.jshell.net/_display/?editor_console=true#projects">PROJECTS</a>
+    <a href="https://fiddle.jshell.net/_display/?editor_console=true#clicker">MARIO CLICKER</a>
+    <a href="https://fiddle.jshell.net/_display/?editor_console=true#hacker">DECRYPTION LAB</a>
+    <a href="https://fiddle.jshell.net/_display/?editor_console=true#contact">CONTACT</a>
+</nav>
+
+<div class="container">
+    <section id="about">
+        <h2>ABOUT ME</h2>
+        <p>I am a student at the Village School. I'm very interested in computer science and entrepreneurship. I've been working on several coding projects, including a few games.</p>
+    </section>
+
+    <section id="projects">
+        <h2>PROJECTS</h2>
+        <p>Here's a link to a project I've been working on in Scratch:</p>
+        <div class="card">
+            <h3>ADVANCED LOGIC GAME</h3>
+            <p>A complex system built using Scratch's visual programming language.</p>
+            <a href="https://scratch.mit.edu/projects/1294636353/" target="_blank">VIEW SCRATCH PROJECT</a>
+        </div>
+    </section>
+
+    <section id="clicker">
+        <h2>MARIO CLICKER</h2>
+        <div class="mario-container">
+            <div class="mario-stats">
+                <span>SCORE:<span id="score">0</span></span>
+                <span>HI-SCORE:<span id="high-score">16</span></span>
+                <span>TIME:<span id="time">30</span></span>
+            </div>
+            <div id="game-area">
+                <div id="mario-box"></div>
+                <div id="game-over-screen">
+                    <h2 class="blink">TIME'S UP!</h2>
+                    <p>SCORE: <span id="final-score">0</span></p>
+                </div>
+            </div>
+            <div class="button-wrapper">
+                <button id="start-clicker">SELECT START</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="hacker">
+        <h2>DECRYPTION LAB</h2>
+        <div class="terminal">
+            <div class="term-head">
+                <span>SECURITY: <span id="diff-tag">MED</span></span>
+                <span>LEVEL: <span id="lvl-tag">2</span></span>
+            </div>
+            
+            <div id="start-screen" style="display: none;">
+                <p>SYSTEM LOCKED. SOLVE THE HINTS TO UNLOCK EACH CHARACTER.</p>
+                <button id="begin-btn" class="hacker-btn">START HACKING</button>
+            </div>
+
+            <div id="play-screen" style="display: block;">
+                <div class="input-area">
+                    <label>&gt; TYPE GUESS:</label>
+                    <input type="text" id="pass-input" autocomplete="off" spellcheck="false" placeholder="...">
+                </div>
+                
+                <div id="clue-list"><div class="clue" style="color: rgb(231, 76, 60);">[HINT] TOTAL CHARACTERS NEEDED: 7</div></div>
+                
+                <div id="level-cleared" style="display: none;">
+                    <h3 class="glitch" data-text="LEVEL COMPLETED">LEVEL COMPLETED</h3>
+                    <button id="next-lvl-btn" class="hacker-btn glitch-btn blink">GO TO LEVEL 2</button>
+                </div>
+
+                <div id="game-won" style="display:none;">
+                    <h3 class="glitch" data-text="SYSTEM BYPASSED">SYSTEM BYPASSED</h3>
+                    <p>ALL LAYERS UNLOCKED. MISSION SUCCESS.</p>
+                    <button onclick="location.reload()" class="hacker-btn">REBOOT</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>CONTACT &amp; GOALS</h2>
+        <p>My goals for this year are to improve my coding skills, learn more about web development, and successfully launch a small business.</p>
+        <p><strong>EMAIL:</strong> <a href="mailto:mikael_siddiqui@s.thevillageschool.com">mikael_siddiqui@s.thevillageschool.com</a></p>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 MIKAEL SIDDIQUI | PLAYER 1</p>
+</footer>
+
+<script src="./script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f1767d04dccbff1',t:'MTc3NzA1Nzc5OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;" src="./saved_resource.html"></iframe><script defer="" src="./v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;95d4af946c9a4d229ea725f950960b54&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+  
+
+    <script type="text/javascript">
+
+/* --- MARIO CLICKER LOGIC --- */
+const clickBtn = document.getElementById("start-clicker");
+const mario = document.getElementById("mario-box");
+const gameArea = document.getElementById("game-area");
+const scoreLabel = document.getElementById("score");
+const timeLabel = document.getElementById("time");
+const highScoreLabel = document.getElementById("high-score");
+
+let score = 0, timeLeft = 30, isRunning = false;
+let moveTimer, gameClock;
+let highScore = localStorage.getItem("mikaelHighScore") || 0;
+highScoreLabel.textContent = highScore;
+
+function moveMario() {
+    const maxX = gameArea.clientWidth - 50;
+    const maxY = gameArea.clientHeight - 50;
+    mario.style.left = Math.random() * maxX + "px";
+    mario.style.top = Math.random() * maxY + "px";
+    
+    // Speed increases as score grows
+    let speed = Math.max(260, 1000 - (score * 40)); 
+    clearInterval(moveTimer);
+    moveTimer = setInterval(moveMario, speed);
+}
+
+clickBtn.addEventListener("click", () => {
+    if (isRunning) return;
+    score = 0; timeLeft = 30; isRunning = true;
+    scoreLabel.textContent = "0"; 
+    document.getElementById("game-over-screen").style.display = "none";
+    mario.style.display = "block"; clickBtn.disabled = true;
+    moveMario();
+    gameClock = setInterval(() => {
+        timeLeft--; timeLabel.textContent = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(gameClock); clearInterval(moveTimer);
+            isRunning = false; mario.style.display = "none"; clickBtn.disabled = false;
+            if(score > highScore) {
+                highScore = score;
+                localStorage.setItem("mikaelHighScore", highScore);
+                highScoreLabel.textContent = highScore;
+            }
+            document.getElementById("final-score").textContent = score;
+            document.getElementById("game-over-screen").style.display = "flex";
+        }
+    }, 1000);
+});
+
+mario.addEventListener("mousedown", (e) => { 
+    e.preventDefault(); 
+    score++; 
+    scoreLabel.textContent = score; 
+    moveMario(); 
+});
+
+/* --- DECRYPTION LAB (CLEAR RULES ENGINE) --- */
+const passInput = document.getElementById("pass-input");
+const clueBox = document.getElementById("clue-list");
+const levelTag = document.getElementById("lvl-tag");
+const diffTag = document.getElementById("diff-tag");
+const clearedArea = document.getElementById("level-cleared");
+const nextLvlBtn = document.getElementById("next-lvl-btn");
+
+let currentLvl = 1;
+let secretWord = "";
+const wordList = ["BRAIN", "FLAME", "CLICK", "STORM", "ROBOT", "SPACE", "GHOST"];
+
+function startDecryption(lvl) {
+    currentLvl = lvl;
+    let base = wordList[Math.floor(Math.random() * wordList.length)];
+    
+    // Scale Difficulty logically
+    if (lvl === 1) secretWord = base;
+    else if (lvl === 2) secretWord = base + (Math.floor(Math.random()*80)+11);
+    else if (lvl === 3) secretWord = base.toLowerCase() + "_KEY";
+    else if (lvl === 4) secretWord = "HACK_" + base + "_1";
+    else secretWord = "SUPER_" + base + "_MAX.7";
+
+    levelTag.textContent = lvl;
+    diffTag.textContent = (lvl === 1) ? "LOW" : (lvl === 2) ? "MED" : (lvl === 3) ? "HIGH" : "MAX";
+    passInput.value = "";
+    clearedArea.style.display = "none";
+    renderClues();
+    console.log("SECRET KEY:", secretWord); // For testing
+}
+
+function renderClues() {
+    const val = passInput.value;
+    clueBox.innerHTML = "";
+    
+    // EASY TO UNDERSTAND HINTS
+    const clues = [
+        { msg: `TOTAL CHARACTERS NEEDED: ${secretWord.length}`, test: s => s.length === secretWord.length },
+        { msg: `FIRST LETTER IS: ${secretWord[0]}`, test: s => s.startsWith(secretWord[0]) },
+        { msg: `LAST LETTER IS: ${secretWord[secretWord.length-1]}`, test: s => s.endsWith(secretWord[secretWord.length-1]) }
+    ];
+
+    // ADD A HINT FOR EVERY SINGLE MIDDLE LETTER
+    for(let i = 1; i < secretWord.length - 1; i++) {
+        clues.push({
+            msg: `CHARACTER AT POSITION ${i+1} IS: ${secretWord[i]}`,
+            test: s => s[i] === secretWord[i]
+        });
+    }
+
+    // Display clues and check progress
+    let allSolved = true;
+    for (let i = 0; i < clues.length; i++) {
+        const passed = clues[i].test(val);
+        const div = document.createElement("div");
+        div.className = "clue";
+        div.style.color = passed ? "#00ff41" : "#e74c3c";
+        div.textContent = passed ? `[DONE] ${clues[i].msg}` : `[HINT] ${clues[i].msg}`;
+        clueBox.appendChild(div);
+        
+        // Don't show next clue until current one is solved
+        if (!passed) { 
+            allSolved = false; 
+            break; 
+        }
+    }
+
+    // If the user typed the word exactly
+    if (val === secretWord) {
+        if (currentLvl < 5) {
+            clearedArea.style.display = "block";
+            nextLvlBtn.textContent = `GO TO LEVEL ${currentLvl + 1}`;
+            nextLvlBtn.classList.add("blink");
+        } else {
+            document.getElementById("game-won").style.display = "block";
+        }
+    }
+}
+
+document.getElementById("begin-btn").addEventListener("click", () => {
+    document.getElementById("start-screen").style.display = "none";
+    document.getElementById("play-screen").style.display = "block";
+    startDecryption(1);
+});
+
+passInput.addEventListener("input", renderClues);
+nextLvlBtn.addEventListener("click", () => startDecryption(currentLvl + 1));
+
+  </script>
+
+  <script>
+    // tell the embed parent frame the height of the content
+    if (window.parent && window.parent.parent){
+      window.parent.parent.postMessage(["resultsFrame", {
+        height: document.body.getBoundingClientRect().height,
+        slug: ""
+      }], "*")
+    }
+
+    // always overwrite window.name, in case users try to set it manually
+    window.name = "result"
+  </script>
+
+  <script>
+    const allLines = []
+    const cssElement = document.querySelector("#compiled-css")
+
+    window.addEventListener("message", (message) => {
+        if (message.data.console){
+          let insert = document.querySelector("#insert")
+          allLines.push(message.data.console.payload)
+          insert.innerHTML = allLines.join(";\r")
+
+          let result = eval.call(null, message.data.console.payload)
+          if (result !== undefined){
+            console.log(result)
+          }
+        }
+
+      if (message.data.css){
+        cssElement.textContent = message.data.css.payload
+      }
+
+      if (message.data.html){
+        document.body.innerHTML = message.data.html.payload
+      }
+    })
+
+    if (window.parent){
+      window.parent.postMessage({loaded: true}, "*")
+    }
+  </script>
+</body></html>

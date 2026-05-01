@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikael Siddiqui | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MIKAEL SIDDIQUI</h1>
+    <p>STUDENT AT THE VILLAGE SCHOOL</p>
+</header>
+
+<nav>
+    <a href="#about">ABOUT</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#clicker">MARIO CLICKER</a>
+    <a href="#hacker">DECRYPTION LAB</a>
+    <a href="#contact">CONTACT</a>
+</nav>
+
+<div class="container">
+    <section id="about">
+        <div class="profile-container">
+            <div class="sky-background">
+                <div class="fog-cloud cloud-1"></div>
+                <div class="fog-cloud cloud-2"></div>
+                <img src="./luffy-new-power-up.avif" alt="Mikael Siddiqui" class="profile-pic">
+            </div>
+        </div>
+
+        <h2>ABOUT ME</h2>
+        <p>I am a student at the Village School. I'm very interested in computer science and entrepreneurship. I've been working on several coding projects, including a few games. Look at this website to find out more, play my games, and acess my scratch game! I hope you may get inspired, share this prtfolio website with other people, and even make your own!</p>
+    </section>
+
+    <section id="projects">
+        <h2>PROJECTS</h2>
+        <p>Check out my advanced logic system built in Scratch:</p>
+        <div class="card">
+            <h3>LOGIC ENGINE v1.0</h3>
+            <a href="https://scratch.mit.edu/projects/1294636353/" target="_blank">VIEW SCRATCH PROJECT</a>
+        </div>
+    </section>
+
+    <section id="clicker">
+        <h2>MARIO CLICKER</h2>
+        <div class="mario-container">
+            <div class="mario-stats">
+                <span>SCORE:<span id="score">0</span></span>
+                <span>HI-SCORE:<span id="high-score">0</span></span>
+                <span>TIME:<span id="time">30</span></span>
+            </div>
+            <div id="game-area">
+                <div id="mario-box"></div>
+                <div id="game-over-screen">
+                    <h2 class="blink">TIME'S UP!</h2>
+                    <p>FINAL SCORE: <span id="final-score">0</span></p>
+                </div>
+            </div>
+            <button id="start-clicker">SELECT START</button>
+        </div>
+    </section>
+
+    <section id="hacker">
+        <h2>DECRYPTION LAB</h2>
+        <div class="terminal">
+            <div class="term-head">
+                <span>SECURITY: <span id="diff-tag">READY</span></span>
+                <span>LEVEL: <span id="lvl-tag">1</span></span>
+            </div>
+            
+            <div id="start-screen">
+                <p>FIREWALL ACTIVE. SOLVE THE CLUES TO BYPASS SYSTEM ENCRYPTION.</p>
+                <button id="begin-btn" class="hacker-btn">INITIALIZE HACK</button>
+            </div>
+
+            <div id="play-screen" style="display:none;">
+                <div class="input-area">
+                    <label>> TYPE GUESS:</label>
+                    <input type="text" id="pass-input" autocomplete="off" spellcheck="false" placeholder="...">
+                </div>
+                
+                <div id="clue-list"></div>
+                
+                <div id="level-cleared" style="display:none;">
+                    <h3 class="glitch" data-text="LEVEL COMPLETED">LEVEL COMPLETED</h3>
+                    <button id="next-lvl-btn" class="hacker-btn glitch-btn"></button>
+                </div>
+
+                <div id="game-won" style="display:none;">
+                    <h3 class="glitch" data-text="SYSTEM BYPASSED">SYSTEM BYPASSED</h3>
+                    <p>ALL LAYERS DECRYPTED. MISSION SUCCESS.</p>
+                    <button onclick="location.reload( )" class="hacker-btn">REBOOT</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>CONTACT & GOALS</h2>
+        <p>I aim to master web development and launch a small business this year.</p>
+        <p><strong>EMAIL:</strong> <a href="mailto:mikael_siddiqui@s.thevillageschool.com">mikael_siddiqui@s.thevillageschool.com</a></p>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 MIKAEL SIDDIQUI | PLAYER 1</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
